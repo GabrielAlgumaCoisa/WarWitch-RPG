@@ -10,9 +10,9 @@
 
     /* NOVO: quanto cada camada de árvores fica pra fora da tela.
        Mais negativo = mais escondida. 0 = encostada na borda. */
-    --offset-frente: -0.5vw;
-    --offset-meio: 1.33vw;
-    --offset-fundo: 3vw;
+    --offset-frente: -0.25vw;
+    --offset-meio: 1.65vw;
+    --offset-fundo: 3.25vw;
 }
 
 body {
@@ -36,6 +36,13 @@ p {
     text-align: justify;
 }
 
+a {
+    display: inline-flex;
+    text-align: justify;
+    text-decoration: none;
+    color: var(--soft-text);
+}
+
 header {
     font-family: "Almendra";
     text-align: end;
@@ -45,15 +52,15 @@ header {
     z-index: 1;
 }
 
-header a {
+nav a {
     text-decoration: none;
     color: var(--soft-text);
     display: inline-flex;
     transition: transform 0.2s ease-out, text-decoration 0.2s ease-out;
 }
 
-header a:hover {
-    transform: scale(1.1);
+nav a:hover {
+    transform: scale(1.08);
 }
 
 /* NOVO: contorno pra quem navega com Tab */
