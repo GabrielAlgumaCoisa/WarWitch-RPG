@@ -15,6 +15,8 @@
     --offset-fundo: 3.25vw;
 }
 
+
+
 body {
     background-color: var(--bg);
     color: var(--text);
@@ -25,15 +27,26 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
     font-family: "Almendra";
-}
-
-h1 {
-    font-size: 4.0rem;
-    text-align: center;
+    margin-bottom: -1rem;
+    margin-top: -1rem;
 }
 
 p {
     text-align: justify;
+    font-family: "Grenze";
+}
+
+h1 {
+    font-size: 4.5rem;
+    text-align: center;
+}
+
+h2 {
+    font-size: 2.5rem;
+}
+
+h3 {
+    font-size: 1.5rem;
 }
 
 a {
@@ -50,6 +63,10 @@ header {
     border-bottom: 2px solid var(--border);
     position: relative;
     z-index: 1;
+}
+
+.menu {
+    text-align: center;
 }
 
 nav a {
@@ -89,6 +106,16 @@ main section {
     border-radius: 8px;
     padding: 1.5rem;
     margin-bottom: 2rem;
+}
+
+main section section {
+    background-color: var(--border);
+    transition: background-color 0.2s ease-in-out;
+    margin-bottom: 0rem;
+}
+
+main section section:hover {
+    background-color: var(--surface);
 }
 
 footer {
