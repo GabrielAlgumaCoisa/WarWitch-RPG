@@ -95,6 +95,16 @@ nav a {
     margin-left: 0.5rem;
 }
 
+section a {
+    color: var(--text);
+    transition: transform 0.2s ease-in-out;
+}
+
+section a:hover {
+    color: var(--soft-text);
+    transform: scale(1.08);
+}
+
 main {
     padding: 2rem 1rem;
     position: relative;
@@ -116,6 +126,10 @@ main section section {
 
 main section section:hover {
     background-color: var(--surface);
+}
+
+main ol {
+    list-style-type: upper-roman;
 }
 
 footer {
