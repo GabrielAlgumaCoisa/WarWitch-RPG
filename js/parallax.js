@@ -1,8 +1,8 @@
 // ===== AJUSTE AQUI =====
 // 0 = parada na tela | 1 = acompanha a rolagem da página
 const velocidadeFrente = 1;
-const velocidadeMeio   = 0.27;
-const velocidadeFundo  = 0.125;
+const velocidadeMeio   = 0.16;
+const velocidadeFundo  = 0.06;
 // =======================
 
 // Agrupa as árvores por camada, cada uma com a sua velocidade
