@@ -36,6 +36,11 @@ p {
     font-family: "Grenze";
 }
 
+li {
+    text-align: justify;
+    font-family: "Grenze";
+}
+
 h1 {
     font-size: 4.5rem;
     text-align: center;
@@ -173,3 +178,70 @@ footer dd {
 .fundo  { width: 14vw; --offset: var(--offset-fundo); }
 .meio   { width: 16vw; --offset: var(--offset-meio); }
 .frente { width: 18vw; --offset: var(--offset-frente); }
+
+/* ===== Painel de definições ===== */
+
+/* O painel: um bloco só */
+.bloco {
+    border-radius: 8px;
+    padding: 0.5rem 1.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Cada lista: grade de 2 colunas, sem espaço entre as células */
+.bloco dl {
+    display: grid;
+    grid-template-columns: 12rem 1fr;   /* coluna dos termos fixa | descrições ocupam o resto */
+    gap: 0;                              /* sem gap, pra linha ficar contínua */
+    margin: 0;
+}
+
+/* Linha entre duas listas seguidas, se houver */
+.bloco dl + dl {
+    border-top: 1px solid var(--surface);
+}
+
+/* Termo e descrição: mesma fonte (a do h3), e a linha é a borda de cima */
+.bloco dt,
+.bloco dd {
+    margin: 0;
+    padding: 1rem 0;
+    border-top: 1px solid var(--surface);
+    font-family: "Almendra";
+}
+
+/* A primeira linha não precisa de linha em cima */
+.bloco dt:first-of-type,
+.bloco dd:first-of-type {
+    border-top: none;
+}
+
+/* Termo */
+.bloco dt {
+    padding-right: 2rem;                 /* espaço entre as duas colunas */
+    font-size: 1.5rem;
+}
+
+/* Descrição */
+.bloco dd {
+    padding-top: 1.3rem;                 /* ajuste fino pra alinhar com a base do termo */
+    text-align: left;
+}
+
+/* Celular: uma coluna só */
+@media (max-width: 600px) {
+    .bloco dl {
+        grid-template-columns: 1fr;
+    }
+
+    .bloco dt {
+        padding-right: 0;
+        padding-bottom: 0.25rem;
+    }
+
+    .bloco dd {
+        border-top: none;
+        padding-top: 0;
+    }
+}
+
