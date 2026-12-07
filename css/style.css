@@ -207,7 +207,14 @@ footer dd {
     margin: 0;
     padding: 1rem 0;
     border-top: 1px solid var(--surface);
+}
+
+.bloco dt {
     font-family: "Almendra";
+}
+
+.bloco dd {
+    font-family: "Grenze";
 }
 
 /* A primeira linha não precisa de linha em cima */
@@ -245,3 +252,46 @@ footer dd {
     }
 }
 
+/* ===== Tabelas dentro do painel ===== */
+
+.bloco table {
+    width: 100%;                         /* ocupa o painel inteiro */
+    border-collapse: collapse;           /* bordas vizinhas viram uma linha só */
+}
+
+/* Todas as células: mesma fonte do painel de atributos */
+.bloco th,
+.bloco td {
+    padding: 1rem 0;                     /* respiro em cima e embaixo */
+    text-align: left;                    /* tira o centralizado padrão do th */
+    font-family: "Almendra";
+    font-weight: normal;                 /* tira o negrito padrão do th */
+    vertical-align: baseline;            /* alinha a base do texto das células da mesma linha */
+}
+
+/* Linha do cabeçalho: menor, apagada e com uma linha mais grossa embaixo */
+.bloco thead tr {
+    border-bottom: 2px solid var(--border);
+}
+
+.bloco thead th {
+    font-size: 1rem;
+    color: var(--soft-text);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Linhas do corpo: uma linha fina separando cada uma */
+.bloco tbody tr {
+    border-top: 1px solid var(--border);
+}
+
+/* Rótulo da linha (Fácil, Médio...) com largura igual à coluna do painel de atributos */
+.bloco tbody th {
+    width: 12rem;
+    font-size: 1.5rem;
+}
+
+.bloco tbody td {
+    font-size: 1.25rem;
+}
