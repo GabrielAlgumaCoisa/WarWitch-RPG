@@ -10,9 +10,9 @@
 
     /* NOVO: quanto cada camada de árvores fica pra fora da tela.
        Mais negativo = mais escondida. 0 = encostada na borda. */
-    --offset-frente: -0.5vw;
-    --offset-meio: 2vw;
-    --offset-fundo: 4vw;
+    --offset-frente: -0.25vw;
+    --offset-meio: 1.65vw;
+    --offset-fundo: 3.25vw;
 }
 
 
