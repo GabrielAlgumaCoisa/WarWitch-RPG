@@ -1,6 +1,6 @@
 // ===== AJUSTE AQUI =====
 // 0 = parada na tela | 1 = acompanha a rolagem da página
-const velocidadeFrente = 0.83;
+const velocidadeFrente = 1;
 const velocidadeMeio   = 0.16;
 const velocidadeFundo  = 0.06;
 // =======================
