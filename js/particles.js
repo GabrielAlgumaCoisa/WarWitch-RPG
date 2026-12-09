@@ -1,23 +1,28 @@
 // ===== AJUSTE AQUI =====
 const AREA_POR_VAGALUME = 45000;    // px² de tela para cada vagalume (menor = mais vagalumes)
-const MIN_VAGALUMES = 12;
-const MAX_VAGALUMES = 48;
+const MIN_VAGALUMES = 10;
+const MAX_VAGALUMES = 20;
 const TAMANHO_MIN = 16;             // px (já inclui o brilho em volta)
 const TAMANHO_MAX = 38;
 const VELOCIDADE_PASSEIO = 22;      // px por segundo, o passeio calmo
 const RAIO_MOUSE = 150;             // px: a que distância do mouse eles começam a fugir
 const FORCA_FUGA = 900;             // quão forte o mouse empurra
 const VELOCIDADE_MAXIMA = 260;      // px por segundo, o limite quando fogem
+const COR_BRILHO = "217, 229, 138"; // verde-amarelado dos vagalumes
+const COR_NUCLEO = "244, 247, 194"; // o centro, mais claro
+const OPACIDADE_MIN = 0.2;          // o brilho pulsa entre esses dois valores (0 a 1)
+const OPACIDADE_MAX = 0.7;
+const CAMADA = 5;                   // z-index: acima do conteúdo da página (que usa 1)
 // =======================
 
 (function () {
     // Respeita quem desativa animações no sistema
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // 1. Cria a tela de desenho, fixa na janela, atrás do conteúdo e à frente das árvores
+    // 1. Cria a tela de desenho, fixa na janela, por cima de tudo (sem bloquear cliques)
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
-    canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;";
+    canvas.style.cssText = `position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:${CAMADA};`;
     document.body.prepend(canvas);
     const ctx = canvas.getContext("2d");
 
@@ -26,10 +31,10 @@ const VELOCIDADE_MAXIMA = 260;      // px por segundo, o limite quando fogem
     sprite.width = sprite.height = 64;
     const sctx = sprite.getContext("2d");
     const brilho = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    brilho.addColorStop(0, "rgba(244, 247, 194, 1)");
-    brilho.addColorStop(0.07, "rgba(217, 229, 138, 0.95)");
-    brilho.addColorStop(0.25, "rgba(217, 229, 138, 0.35)");
-    brilho.addColorStop(1, "rgba(217, 229, 138, 0)");
+    brilho.addColorStop(0, `rgba(${COR_NUCLEO}, 1)`);
+    brilho.addColorStop(0.07, `rgba(${COR_BRILHO}, 0.9)`);
+    brilho.addColorStop(0.25, `rgba(${COR_BRILHO}, 0.3)`);
+    brilho.addColorStop(1, `rgba(${COR_BRILHO}, 0)`);
     sctx.fillStyle = brilho;
     sctx.fillRect(0, 0, 64, 64);
 
@@ -114,7 +119,7 @@ const VELOCIDADE_MAXIMA = 260;      // px por segundo, o limite quando fogem
     function desenhar(t) {
         ctx.clearRect(0, 0, largura, altura);
         for (const f of vagalumes) {
-            ctx.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * f.freq + f.fase));
+            ctx.globalAlpha = OPACIDADE_MIN + (OPACIDADE_MAX - OPACIDADE_MIN) * (0.5 + 0.5 * Math.sin(t * f.freq + f.fase));
             ctx.drawImage(sprite, f.x - f.tam / 2, f.y - f.tam / 2, f.tam, f.tam);
         }
         ctx.globalAlpha = 1;
