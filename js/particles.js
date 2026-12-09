@@ -1,11 +1,11 @@
 // ===== AJUSTE AQUI =====
 const AREA_POR_VAGALUME = 45000;    // px² de tela para cada vagalume (menor = mais vagalumes)
 const MIN_VAGALUMES = 12;
-const MAX_VAGALUMES = 24;
-const TAMANHO_MIN = 12;             // px (já inclui o brilho em volta)
-const TAMANHO_MAX = 24;
-const VELOCIDADE_PASSEIO = 24;      // px por segundo, o passeio calmo
-const RAIO_MOUSE = 75;             // px: a que distância do mouse eles começam a fugir
+const MAX_VAGALUMES = 48;
+const TAMANHO_MIN = 16;             // px (já inclui o brilho em volta)
+const TAMANHO_MAX = 38;
+const VELOCIDADE_PASSEIO = 22;      // px por segundo, o passeio calmo
+const RAIO_MOUSE = 150;             // px: a que distância do mouse eles começam a fugir
 const FORCA_FUGA = 900;             // quão forte o mouse empurra
 const VELOCIDADE_MAXIMA = 260;      // px por segundo, o limite quando fogem
 // =======================
